@@ -9,7 +9,7 @@ export async function POST({ request }) {
       return json({ success: false, error: 'Ungültige Anfrage.' }, { status: 400 });
     }
 
-    return login(formData.email, formData.password);
+    return await login(formData.email, formData.password);
   } catch (caught) {
     const message = caught instanceof Error ? caught.message : 'Ein Fehler ist aufgetreten.';
     return json({ success: false, error: message }, { status: 500 });
