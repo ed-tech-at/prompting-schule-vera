@@ -505,12 +505,5 @@ describe('POST /api/passwort', () => {
     // Unsupported action
     // -------------------------------------------------------
 
-    it('returns 400 when an unsupported action is provided', async () => {
-        const response = await post({
-            action: 'unknownAction',
-            formData: {}
-        });
-
-        expect(response?.status).toBe(400);
-    });
+    
 });

@@ -8,7 +8,17 @@ export default defineConfig({
         allowedHosts: ['prompting.schule', 'prompting.school'],
     },
     test: {
-        reporters: ['verbose'],
+        reporters: ['default'],
+        globals: true,
+        coverage: {
+            provider: 'v8',
+            reporter: ["text", "json", "json-summary", "html"],
+            include: ['src/**'],
+            exclude: [
+               '**/types/**',
+               '**/constants/**',
+           ],
+        },
         projects: [{
             extends: "./vite.config.ts",
             plugins: [svelteTesting()],
